@@ -9,15 +9,34 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab("Garage", systemImage: "car") {
+                GarageView()
+            }
+            Tab("Service", systemImage: "wrench.and.screwdriver.fill") {
+                ServiceView()
+            }
+            Tab("Fuel", systemImage: "fuelpump.fill") {
+                FuelView()
+            }
+            Tab("Reminders", systemImage: "bell.fill") {
+                RemindersView()
+            }
+            Tab("Statistics", systemImage: "chart.bar.fill") {
+                StatisticsView()
+            }
         }
-        .padding()
     }
 }
+
+//- Add Vehicle — plus.circle.fill
+//- Mileage — gauge.with.dots.needle.67percent
+//- Oil Change — drop.fill
+//- Tires — tire
+//- Brakes — brakesignal
+//- Insurance — shield.fill
+//- Calendar — calendar
+//- Expenses — creditcard.fill
 
 #Preview {
     ContentView()
